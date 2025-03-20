@@ -24,9 +24,9 @@ _(Subject to change)_
 
 4. **Tuesday 4/9/2024**
     - **Due:**
-        * [HW4 - SPI MCP4912](https://github.com/ndm736/ME433_2024/wiki/HW4) 
+        * [HW4 - SPI MCP4912](https://github.com/ndm736/ME433_2025/wiki/HW4) 
     - **Assignment:**
-        * [HW5 - I2C IO Expander](https://github.com/ndm736/ME433_2024/wiki/HW5) 
+        * [HW5 - I2C IO Expander](https://github.com/ndm736/ME433_2025/wiki/HW5) 
 
 5. **Thursday 4/15/2025** 
     - **Due:**
