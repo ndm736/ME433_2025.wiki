@@ -1,0 +1,5 @@
+Follow along with "Getting Started with Raspberry Pi Pico C/C++ Development" [pdf](https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf?_gl=1*k4e0zu*_ga*MjA2NDM5OTIzNi4xNzAzNzIxMDM2*_ga_22FD70LWDS*MTcxMTcxOTU5Mi4xOC4xLjE3MTE3MTk3OTUuMC4wLjA.) to install VS Code, the arm compiler, the Pico SDK and the Pico example code. You can also grab the example code from [Van Hunter Adams](https://vanhunteradams.com/Pico/Setup/UsingPicoSDK.html).  
+
+Compile the examples and test blink.  
+
+Make a folder in your repository folder called HW2. Set up the folder to compile code for the Pico. Make a project for blink.c, edit the code to blink the LED on pin GP25 5 times per second. Make a short video demonstrating your board blinking, upload your code to github, and submit a link to your repo and upload the video to Canvas.
