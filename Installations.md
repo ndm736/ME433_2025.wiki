@@ -6,11 +6,7 @@ Download and install [KiCad EDA](https://www.kicad.org/), which is CAD for print
 
 We'll use Python for communication with your computer, plotting, signal processing design, and some data analysis. There are many ways to install Python, and you might already have it (OSX and Linux). I prefer to install [python by itself](https://www.python.org/downloads/) and then add modules with [pip](https://pip.pypa.io/en/stable/installation/).
 
-We will be using the [Raspberry Pi Pico microcontroller](https://www.raspberrypi.com/documentation/microcontrollers/raspberry-pi-pico.html#the-family). It uses the arm-none-eabi-gcc compiler and some middleware code from the Raspberry Pi Foundation:
-Follow along from the main RPi instructions [here](https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf?_gl=1*k4e0zu*_ga*MjA2NDM5OTIzNi4xNzAzNzIxMDM2*_ga_22FD70LWDS*MTcxMTcxOTU5Mi4xOC4xLjE3MTE3MTk3OTUuMC4wLjA.)  
+We will be using the [Raspberry Pi Pico 2 microcontroller](https://www.raspberrypi.com/documentation/microcontrollers/raspberry-pi-pico.html#the-family). It uses the arm-none-eabi-gcc compiler and some middleware code from the Raspberry Pi Foundation (the [Pico SDK](https://github.com/raspberrypi/pico-sdk)).
 
-* Download and install a text editor IDE like [Visual Studio Code](https://code.visualstudio.com/)  
-* [Pico Compiler on Windows Instructions](https://www.raspberrypi.com/news/raspberry-pi-pico-windows-installer/)  
-* [Pico Compiler on MacOS Instructions](https://vanhunteradams.com/Pico/Setup/PicoSetupMac.html)  
-** [Additional Mac M series instructions](https://forums.raspberrypi.com/viewtopic.php?t=357243)  
-* [Pico Compiler on Linux Instructions](https://learn.arm.com/learning-paths/microcontrollers/rpi_pico/sdk/)  
+* Download and install the text editor IDE [Visual Studio Code](https://code.visualstudio.com/)  
+* Add the Raspberry Pi Pico Visual Studio Code extension using the Extensions side tab in VSCode ([more info](https://www.raspberrypi.com/news/pico-vscode-extension/)).
