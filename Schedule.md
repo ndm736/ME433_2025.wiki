@@ -14,7 +14,7 @@ _(Subject to change)_
     - **Due:**
         * [HW2 - Blink](https://github.com/ndm736/ME433_2025/wiki/HW2) 
 
-After here is not ready yet:
+After here is not ready yet - 
 
     - **Assignment:**
         * [HW3 - CDC, IO, ADC](https://github.com/ndm736/ME433_2025/wiki/HW3) 
