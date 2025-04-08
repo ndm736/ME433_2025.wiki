@@ -1,6 +1,10 @@
-CDC, IO, and ADC
+#CDC, IO, and ADC
 
 Instead of building from an example, try using the Raspberry Pi Pico extension in VSCode to make a new C/C++ project. Create the project name and select your repo to generate the template, but don't select any of the checkboxes.
+
+## Where is the documentation?
+Raspberry Pi provides documentation for using the SDK at [https://www.raspberrypi.com/documentation/pico-sdk/hardware.html](https://www.raspberrypi.com/documentation/pico-sdk/hardware.html).  
+There are also some higher level functions, like knowing time parameters, at [https://www.raspberrypi.com/documentation/pico-sdk/high_level.html](https://www.raspberrypi.com/documentation/pico-sdk/high_level.html).
 
 ## CDC Communication 
 
