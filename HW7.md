@@ -1,24 +1,31 @@
-[Old UART Video on the PIC32](https://youtu.be/WUkGI11IZyI) 
+[2020 video about the display](https://www.youtube.com/watch?v=F6LFSSA6TWw)  
 
-A microcontroller can communicate with a computer directly over USB if it has the right peripheral, but the code is quite complicated. A common way to get around this is to use a UART to USB converter chip, available from companies like FTDI and Silicon Labs. The port generated on the computer is the same as native USB, so you can test with the external chip and later switch to internal USB and not have to change your computer code. We'll be using the [Adafruit CP2102N Friend USB to UART converter](https://www.adafruit.com/product/5335). You may need to install drivers, see the Adafruit page for more details.  
+The [SSD1306](https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf) is a driver for OLED displays. We will use a [128x32 pixel I2C breakout board](https://amzn.to/3LloIWX) version. An OLED display uses individually controllable LEDs as pixels, so it does not need a backlight like a TFT LCD (like on most computer and cellphone screens).  
 
-The UART is a peripheral that sends 8 bit characters out of the TX pin of one device and into the RX pin of another. The devices must:
-* have common ground
-* agree on the period of a bit (called the baud rate)
-Between the CP2102N and the Pico, connect the grounds, the CP2102N TXD pin to the default Pico UART0 RX pin GP1, and the CP2102N RXD pin to the default Pico UART0 TX pin GP0. 
+The pixels can either be on or off, so there is no control over color or brightness. That means the amount of memory it takes to know every pixels value is 128 x 32 = 4096 bits = 512 bytes. That is a very reasonable amount of memory (compared to a color display, which would need 3 color bytes, RGB, per pixel, or  128 x 32 x 3 = 12288 bytes, and that's not a very high resolution display!). So what we'll be able to do is store the value of every pixel inside of an array in the Pico, and update all of the pixels simultaneously to update the display.  
 
-UART stands for universal asynchronous receive and transmit, also called serial communication or RS-232. The data transmission does not use a clock pin like SPI or I2C, which keeps the pin count low, but the communication cannot be formed into a bus, so pins cannot be shared with other devices. This means that UART communication is between two parts only, a new set of RX and TX pins are needed for every new chip. Sensors generally don't talk UART so UART is usually found between a microcontroller and a computer or between two microcontrollers.  
+This display has 3 downsides: low resolution, I2C communication, and no reset pin. The SSD1306 can communicate with SPI, and it has a reset pin, but this particular breakout board did not make those available, so we'll have to use I2C and a heartbeat to know if the communication is stuck.  
 
-The baud rate is agreed upon by the programmers beforehand (it can be autodetected but not typically used). The danger of assuming a baud is that a chip may have an inaccurate clock, even 0.1% off will eventually get out of synch with the other chip, so bauds are generally slow compared to SPI and I2C.  
+Take a look at the [SSD1306 sample code](https://github.com/ndm736/ME433_2024/tree/main/ssd1306) which uses the functions from the SDK I2C sample code. I referenced code written for various Arduino boards to figure out how to initialize the registers to make the display turn on, those are set using ssd1306_setup(). The setup function contains a short delay at the beginning, the display seems to need a little time to settle after getting power before you start talking to it.  
 
-Extra pins can be enabled in UART so that the chips can tell each other than their buffers are full and to stop sending data to prevent overwriting the buffers. These pins are referred to as Hardware Flow Control pins, and can help when transferring lots of data, but typically are skipped because for the same amount of pins you could use SPI and achieve much higher data throughput. But in general UART is much easier to program than SPI so when the data transfer does not need to be incredibly fast UART is more popular.  
+The ssd1306.c file contains an array of 513 unsigned chars. The first byte is a command. For the rest for the bytes, the bits in this array represent what the display will show when you call the ssd1306_update() function. Update takes about 1/80th of a second, which is fine for our purposes, but considering the low resolution of the screen it isn't really too impressive.  
 
-8 bit unsigned chars are sent over the UART pins using ASCII representation. A start bit and stop bit bookend the message. Each bit can contain an error checking method called a parity bit, but this is typically disabled.      
+ssd1306.c contains two other functions, ssd1306_clear() and ssd1306_drawPixel(). clear() sets the value of every pixel to off. drawPixel() takes the x and y location of a pixel and turns it on (1) or off (0).  
 
-Use the stdio library to generate character arrays using sprintf() or decode arrays using sscanf().  
+That's all you get! No method for drawing lines, circles, or text, just drawing individual pixels and updating the display. It is your job to make this more useful by adding a function to draw text so that we can see the values of variables.  
 
-For this assignment, look at the uart_advanced example in the uart section of the pico_example code. This code creates an interrupt every time a character is received, and echos it back.  
+First, connect SDA and SCL to your I2C bus, and Vdd to 3.3V and GND to GND. Start a new project and put it in a folder in your repo called HW6. Use the I2C and ssd1306 sample code to initialize I2C, initialize the ssd1306, and blink both a LED and a pixel at 1Hz to verify that your system works. Keep the LED blink in your code, it is useful as a heartbeat to know that the PIC is not frozen, which can happen if the Pico is communicating with the ssd1306 when you happen to reset and then the ssd1306 never communicates with the Pico again without a power reset.  
 
-Edit the code so that data received from the computer (from screen or putty) is displayed on the OLED display. To do this, create a global character array to save the characters as they come into the Pico. When the \r or \n character is received, put all the stored characters to the display.   
+Second, write a function that uses the [font sample code](https://github.com/ndm736/ME433_2024/blob/main/ssd1306/font.h) to draw a letter at a position. The function should take in the position of the letter in x and y, and the character. font.h contains a bitmap of every drawable character in ASCII. Each letter is 8 pixels tall and 5 pixels wide. Loop through ASCII[the letter][column 1 to 5], turning pixels on when the bit is a 1 and off when the bit is a 0. Test it out.  
 
-Save your code in a folder called HW7 in your repo, and make a short demonstration video, and submit both on Canvas.
+Third, write a function that prints a character array generated by sprintf() at a position. The function should take in the position of the first letter in x and y, and a pointer to the character array. In the function, while the character is not the null character ('\0' or the value 0) send the character to your draw letter function with the right x and y position. Now you can make a message and write to the screen:  
+
+char message[50]; sprintf(message, "my var = %d", i); drawMessage(10,10,message); // draw starting at x=10,y=10  
+
+Every letter is 5x8 pixels, and the screen is 128x32, so you can fit 25x4 letters on the screen! Test your function by filling up the screen.  
+
+Finally, **write a program that prints the value of ADC0 in volts.** Print at the bottom of the screen the frames per second (fps) that the display achieves.  
+
+The number of microseconds since the Pico has turned on can be accessed with unsigned int t = to_us_since_boot(get_absolute_time());  
+
+Submit a link to the HW6 folder in your repo in Canvas and make a demonstration video of the display and upload that to Canvas.  
