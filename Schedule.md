@@ -20,43 +20,43 @@ _(Subject to change)_
     - **Due:**
         * [HW3 - CDC, IO, ADC](https://github.com/ndm736/ME433_2025/wiki/HW3) 
     - **Assignment:**
-        * [HW4 - SPI MCP4912](https://github.com/ndm736/ME433_2025/wiki/HW4) 
+        * [HW4 - SPI DAC MCP4912](https://github.com/ndm736/ME433_2025/wiki/HW4) 
 
 After here is not ready yet - 
 
 4. **Tuesday 4/9/2024**
     - **Due:**
-        * [HW4 - SPI MCP4912](https://github.com/ndm736/ME433_2025/wiki/HW4) 
+        * [HW4 - SPI DAC MCP4912](https://github.com/ndm736/ME433_2025/wiki/HW4) 
     - **Assignment:**
-        * [HW5 - I2C IO Expander](https://github.com/ndm736/ME433_2025/wiki/HW5) 
+        * [HW5 - SPI RAM 23K256](https://github.com/ndm736/ME433_2025/wiki/HW5) 
 
 5. **Thursday 4/15/2025** 
     - **Due:**
-        * [HW5 - I2C IO Expander](https://github.com/ndm736/ME433_2025/wiki/HW5) 
+        * [HW5 - SPI RAM 23K256](https://github.com/ndm736/ME433_2025/wiki/HW5) 
     - **Assignment:**
-        * [HW6 - I2C OLED Display](https://github.com/ndm736/ME433_2025/wiki/HW6) 
+        * [HW6 - I2C IO Expander](https://github.com/ndm736/ME433_2025/wiki/HW6)
 
 6. **Tuesday 4/17/2025**
     - **Due:**
-        * [HW6 - I2C OLED Display](https://github.com/ndm736/ME433_2025/wiki/HW6) 
+        * [HW6 - I2C IO Expander](https://github.com/ndm736/ME433_2025/wiki/HW6) 
     - **Assignment:**
-        * [HW7 - UART](https://github.com/ndm736/ME433_2025/wiki/HW7) 
+        * [HW7 - I2C OLED Display](https://github.com/ndm736/ME433_2025/wiki/HW7) 
 
 7. **Thursday 4/18/2024** 
     - **Due:**
-        * [HW7 - UART](https://github.com/ndm736/ME433_2025/wiki/HW7) 
+        * [HW7 - I2C OLED Display](https://github.com/ndm736/ME433_2025/wiki/HW7) 
     - **Assignment:**
-        * [HW8 - Pi Zero](https://github.com/ndm736/ME433_2025/wiki/HW8) 
+        * [HW8 - UART](https://github.com/ndm736/ME433_2025/wiki/HW8) 
 
 8. **Tuesday 4/22/2025**
     - **Due:**
-        * [HW8 - Pi Zero](https://github.com/ndm736/ME433_2025/wiki/HW8) 
+        * [HW8 - UART](https://github.com/ndm736/ME433_2025/wiki/HW8) 
     - **Assignment:**
-        * [HW9 - Pico to Zero](https://github.com/ndm736/ME433_2025/wiki/HW9) 
+        * [HW9 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW9) 
 
 9. **Thursday 4/24/2025** 
     - **Due:**
-        * [HW9 - Pico to Zero](https://github.com/ndm736/ME433_2025/wiki/HW9) 
+        * [HW9 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW9) 
     - **Assignment:**
         * [HW10 - KiCad SCH and PCB](https://github.com/ndm736/ME433_2025/wiki/HW10) 
 
