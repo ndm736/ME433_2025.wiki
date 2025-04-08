@@ -1,15 +1,18 @@
 CDC, IO, and ADC
 
+Instead of building from an example, try using the Raspberry Pi Pico extension in VSCode to make a new C/C++ project. Create the project name and select your repo to generate the template, but don't select any of the checkboxes.
+
 ## CDC Communication 
 
-The RP2040 can enumerate as a CDC USB device and appear as a com style port available to screen or putty. printf() functions are mapped to send character arrays to the computer, up to 64 bytes every millisecond. You do not need to enter a baud rate when opening the port. To map the printf() function, in CMakeLists.txt, add:
+The RP2350 can enumerate as a CDC USB device and appear as a com style serial port available to screen or putty. printf() functions are mapped to send character arrays to the computer, up to 64 bytes every millisecond. You do not need to enter a baud rate when opening the port. To map the printf() function, edit CMakeLists.txt:
 
-pico_enable_stdio_usb(<PROJ_NAME> 1)
-pico_enable_stdio_uart(<PROJ_NAME> 0)
+```py
+# Modify the below lines to enable/disable output over UART/USB
+pico_enable_stdio_uart(my_project1 0)
+pico_enable_stdio_usb(my_project1 1) # change from 0 to 1 to enable USB printf()
+```
 
-where <PROJ_NAME> is the name of the project you made in CMakeLists.txt.
-
-In the .c file, wait for the USB to enumerate, then you can printf() and scanf(). Note that scanf() is a blocking function.
+In the .c file, wait for the USB to enumerate, then you can printf() and scanf(). Note that scanf() is a blocking function that returns on the space or enter character.
 ```c
 #include <stdio.h>
 #include "pico/stdlib.h"
