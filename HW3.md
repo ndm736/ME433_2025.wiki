@@ -31,34 +31,36 @@ int main() {
     }
 }
 ```
+Test this out to see that the code is blocked until the port is opened on the computer.
 ## General IO pin usage
 
 Initialize a pin to be used as general purpose IO with 
 ```c
-gpio_init(PIN_NUM)
+gpio_init(PIN_NUM); // PIN_NUM without the GP
 ```
 Set the direction of the pin with
 ```c
-gpio_set_dir(PIN_NUM, GPIO_OUT or GPIO_IN)
+gpio_set_dir(PIN_NUM, GPIO_OUT or GPIO_IN);
 ```
 Read the value of an input pin with
 ```c
-gpio_get(PIN_NUM)
+gpio_get(PIN_NUM);
 ```
 or set the value of an output pin with
 ```c
-gpio_put(PIN_NUM, 0 or 1)
+gpio_put(PIN_NUM, 0 or 1);
 ```
+Test this out by initializing an external button and and LED circuit. If the button is pressed, turn on the LED, otherwise turn off the LED.
 
 ## Reading an analog voltage
 
-To be able to use the ADC function, first add hardware_adc to the target_link_libraries() function in CMakeLists.txt.
+To be able to use the ADC, first add hardware_adc to the target_link_libraries() list in CMakeLists.txt, after pico_stdlib.
 
 In the .c file, add
 ```c
 #include "hardware/adc.h"
 ```
-Call
+Initialize the ADC with
 ```c
 adc_init(); // init the adc module
 adc_gpio_init(26); // set ADC0 pin to be adc input instead of GPIO
@@ -68,8 +70,12 @@ Read the 12 bit value using
 ```c
 uint16_t result = adc_read();
 ```
+Test this out, build a potentiometer circuit from 0V to 3.3V and apply to pin ADC0. Read the pin every time the button is pressed and print out the 12 bit value. 
 
+## Assignment
 For this assignment, make a folder in your repo called HW3. Build code that
+* Enables USB communication
+* waits until the USB port has been opened
 * Turns on an LED
 * Waits until a button is pressed
 * Turns off the LED
@@ -77,6 +83,6 @@ For this assignment, make a folder in your repo called HW3. Build code that
 * Reads the number entered by the user
 * Reads the voltage on ADC0 that number of times at 100Hz
 * Prints back the voltages in the units of volts
-* then loops
+* then loops to ask the user again
 
 Submit on Canvas a link to the folder in your repo and a short demo video.
