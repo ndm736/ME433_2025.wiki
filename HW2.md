@@ -11,7 +11,7 @@ Use the example code from blink, hello_usb, and hello_gpio_irq, with a button ci
 Make a short video demonstrating your code, upload your code to github, and submit a link to your repo and upload the video to Canvas.
 
 Edit:
-The printf function does not map to print to the USB port by default. For a project to create a USB port and print to screen/putty, you must add the following lines to the CMakeList.txt file in your project (see hello_usb for an example):
+The printf function does not map to print to the USB port by default. For a project to create a USB port and print to screen/putty, you must add the following lines to the CMakeLists.txt file in your project (see hello_usb for an example):
 
 ```py
 # enable usb output, disable uart output
