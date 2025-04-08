@@ -1,4 +1,4 @@
-#CDC, IO, and ADC
+# CDC, IO, and ADC
 
 Instead of building from an example, try using the Raspberry Pi Pico extension in VSCode to make a new C/C++ project. Create the project name and select your repo to generate the template, but don't select any of the checkboxes.
 
