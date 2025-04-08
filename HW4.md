@@ -2,7 +2,15 @@
 
 [Old using an SPI DAC with PIC32 video 2020](https://youtu.be/0-iUEn8wPMI) (This is 2020's video that uses the 12-bit version of the DAC chip)
 
-For the RP2040 and RPi Pico, look at the example code in the SPI folder for the BME280 and MAX7219 chips.    
+Most microcontrollers have an Analog to Digital converter (ADC), so that they can read analog voltages as digital numbers. Relatively few microcontrollers have the opposite peripheral, a Digital to Analog converter, or DAC. Perhaps this is because analog data can contain more noise than the equivalent transfer of information with digital communication, but there are still plenty of devices that need an analog input to function, like motor controllers, function generators, power supplies, and most often, speaker amplifiers.  
+
+The RP2350 does not have a built in DAC peripheral, so to make a voltage, we'll use an external chip. There are a variety of chips available, with different resolutions, update rates, noise levels, current outputs, and number of output channels. The trick to using them is in the method of communication, how do you instruct the chip to make a specific voltage at a specific time?  
+
+Digital communication can come from several peripherals that the microcontroller does have. Serial, or UART, uses one pin to send data (TX) and another to receive (RX). I2C also uses two pins, but one is a dedicated clock, and the other is used for data. When you have a dedicated clock pin the communication is called synchronous, and can usually be transferred at much higher rates. SPI is synchronous, with a clock pin, a dedicated output pin, and a dedicated input pin, plus one pin to each chip you are talking to.  
+
+We will start our investigation into digital communication protocols using an SPI DAC. This chip cannot talk back to the Pico, so it simplifies the process of debugging a little. When you ask the chip to create an output voltage, if it doesn't do it, then you know there is something wrong with your SPI writing function. Next we will use another type of chip that can talk back, and debugging will be a little harder.  
+
+You can find example code for the Pico SPI peripheral in the SPI examples for the BME280 and MAX7219 chips.    
 
 Use the [datasheet for the MCP4912](https://www.microchip.com/en-us/product/mcp4912) (note we have the 10 bit version) to generate a 2Hz sine wave and a 1Hz triangle wave. Both should range from 0V to 3.3V. The update rate of the DAC should be at least 50 times faster than the frequency of the signal you are producing.  
 
@@ -10,5 +18,5 @@ Make a folder called HW4 in your repo and upload your code, as well as a screens
 
 Suggestions:  
 - Be careful inserting the chip into your breadboard. Press each side of your chip against a table to bend the pins more perpendicular to the body of the chip so that it fits easier into the breadboard.  
-- Set the baud of the SPI to something really slow, like 12kHz, so you can see the CS, SCK, and SDO values on nScope (on a real oscilloscope you can go full speed). It is helpful for debugging. Once it is working, you can max out the baud. The nScope has a bandwidth of about 100kHz, so it can't see signals faster than 100kHz, but a real oscilloscope bandwidth is > 10MHz.  
+- Set the baud of the SPI to something really slow, like 12kHz, so you can see the CS, SCK, and SDO values on nLab (on a real oscilloscope you can go full speed). It is helpful for debugging. Once it is working, you can max out the baud. The nLab has a bandwidth of about 100kHz, so it can't see signals faster than 100kHz, but a real oscilloscope's bandwidth is > 10MHz.  
 - Test one thing at a time! Don't write the entire assignment and assume it will work, break it up into smaller parts and test as you go: Write a function that takes the channel and the voltage (as an unsigned short, 0-1023) as inputs. At first, just hard code the entire 16 bits to send to the DAC, with something like 1.65V as the output, to test your SPI writes. Then actually use the channel and voltage.
