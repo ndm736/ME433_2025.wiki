@@ -13,7 +13,7 @@ Make a short video demonstrating your code, upload your code to github, and subm
 Edit:
 The printf function does not map to print to the USB port by default. For a project to create a USB port and print to screen/putty, you must add the following lines to the CMakeList.txt file in your project (see hello_usb for an example):
 
-```c
+```py
 # enable usb output, disable uart output
 pico_enable_stdio_usb(hello_gpio_irq 1)
 pico_enable_stdio_uart(hello_gpio_irq 0)
