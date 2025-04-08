@@ -13,9 +13,6 @@ _(Subject to change)_
 2. **Tuesday 4/8/2025** 
     - **Due:**
         * [HW2 - Blink](https://github.com/ndm736/ME433_2025/wiki/HW2) 
-
-After here is not ready yet - 
-
     - **Assignment:**
         * [HW3 - CDC, IO, ADC](https://github.com/ndm736/ME433_2025/wiki/HW3) 
 
@@ -24,6 +21,8 @@ After here is not ready yet -
         * [HW3 - CDC, IO, ADC](https://github.com/ndm736/ME433_2025/wiki/HW3) 
     - **Assignment:**
         * [HW4 - SPI MCP4912](https://github.com/ndm736/ME433_2025/wiki/HW4) 
+
+After here is not ready yet - 
 
 4. **Tuesday 4/9/2024**
     - **Due:**
