@@ -9,3 +9,11 @@ Compile the example and upload to the board. Change the blink delay from 250ms t
 Use the example code from blink, hello_usb, and hello_gpio_irq, with a button circuit and an LED circuit, to toggle the LED every time the button is pressed, and print how many times the button was pressed to the computer. Use a terminal emulator like screen or putty to see the USB data.
 
 Make a short video demonstrating your code, upload your code to github, and submit a link to your repo and upload the video to Canvas.
+
+Edit:
+The printf function does not map to print to the USB port by default. For a project to create a USB port and print to screen/putty, you must add the following lines to the CMakeList.txt file in your project (see hello_usb for an example):
+'''
+# enable usb output, disable uart output
+pico_enable_stdio_usb(hello_gpio_irq 1)
+pico_enable_stdio_uart(hello_gpio_irq 0)
+'''
