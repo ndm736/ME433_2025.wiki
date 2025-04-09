@@ -16,6 +16,38 @@ We will start our investigation into digital communication protocols using an SP
 
 You can find example code for the Pico SPI peripheral in the SPI examples for the BME280 and MAX7219 chips, or look at the Raspberry Pi git account: [https://github.com/raspberrypi/pico-examples/blob/master/spi/spi_flash/spi_flash.c](https://github.com/raspberrypi/pico-examples/blob/master/spi/spi_flash/spi_flash.c).    
 
+The default pins for the SPI0 peripheral are GP16 (MISO or SPIRx), GP18 (SCK), and GP19 (MOSI or SPITx). Any digital output can be used as CS.  
+
+SPI is initialized with:
+```c
+spi_init(spi_default, 1000 * 1000); // the baud, or bits per second
+gpio_set_function(PICO_DEFAULT_SPI_RX_PIN, GPIO_FUNC_SPI);
+gpio_set_function(PICO_DEFAULT_SPI_SCK_PIN, GPIO_FUNC_SPI);
+gpio_set_function(PICO_DEFAULT_SPI_TX_PIN, GPIO_FUNC_SPI);
+```
+
+And data is written with:
+```c
+cs_select(PIN_CS);
+spi_write_blocking(SPI_PORT, data, len); // where data is a uint8_t array with length len
+cs_deselect(PIN_CS);
+```
+
+Using these functions to control the CS pin:
+```c
+static inline void cs_select(uint cs_pin) {
+    asm volatile("nop \n nop \n nop"); // FIXME
+    gpio_put(cs_pin, 0);
+    asm volatile("nop \n nop \n nop"); // FIXME
+}
+
+static inline void cs_deselect(uint cs_pin) {
+    asm volatile("nop \n nop \n nop"); // FIXME
+    gpio_put(cs_pin, 1);
+    asm volatile("nop \n nop \n nop"); // FIXME
+}
+```
+
 Use the [datasheet for the MCP4912](https://www.microchip.com/en-us/product/mcp4912) (note we have the 10 bit version) to generate a 2Hz sine wave and a 1Hz triangle wave. Both should range from 0V to 3.3V. The update rate of the DAC should be at least 50 times faster than the frequency of the signal you are producing.  
 
 Make a folder called HW4 in your repo and upload your code, as well as a screenshot of the output voltages on an oscilloscope, showing at least 3 cycles of each signal.  
