@@ -14,7 +14,7 @@ Digital communication can come from several peripherals that the microcontroller
 
 We will start our investigation into digital communication protocols using an SPI DAC. This chip cannot talk back to the Pico, so it simplifies the process of debugging a little. When you ask the chip to create an output voltage, if it doesn't do it, then you know there is something wrong with your SPI writing function. Next we will use another type of chip that can talk back, and debugging will be a little harder.  
 
-You can find example code for the Pico SPI peripheral in the SPI examples for the BME280 and MAX7219 chips.    
+You can find example code for the Pico SPI peripheral in the SPI examples for the BME280 and MAX7219 chips, or look at the Raspberry Pi git account: [https://github.com/raspberrypi/pico-examples/blob/master/spi/spi_flash/spi_flash.c](https://github.com/raspberrypi/pico-examples/blob/master/spi/spi_flash/spi_flash.c).    
 
 Use the [datasheet for the MCP4912](https://www.microchip.com/en-us/product/mcp4912) (note we have the 10 bit version) to generate a 2Hz sine wave and a 1Hz triangle wave. Both should range from 0V to 3.3V. The update rate of the DAC should be at least 50 times faster than the frequency of the signal you are producing.  
 
