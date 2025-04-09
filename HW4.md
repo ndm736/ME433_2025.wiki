@@ -4,6 +4,8 @@ Note: I have some old videos on the next few assignments when we still used the 
 
 [Old using an SPI DAC with PIC32 video 2020](https://youtu.be/0-iUEn8wPMI) (using the 12-bit version of the DAC chip)
 
+## Digital to Analog Conversion
+
 Most microcontrollers have an Analog-to-Digital converter (ADC), so that they can read analog voltages as digital numbers. Relatively few microcontrollers have the opposite peripheral, a Digital-to-Analog converter, or DAC, that can make a specific voltage. Perhaps this is because analog data can contain more noise than the equivalent transfer of information with digital communication, but there are still plenty of devices that need an analog input to function, like motor controllers, function generators, power supplies, and most often, speaker amplifiers.  
 
 The RP2350 does not have a built in DAC peripheral, so to make a voltage, we'll use an external chip. There are a variety of chips available, with different resolutions, update rates, noise levels, current outputs, and number of output channels. The trick to using them is in the method of communication, how do you instruct the chip to make a specific voltage at a specific time?  
