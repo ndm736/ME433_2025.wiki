@@ -9,17 +9,17 @@ The RP2350 contains the [ARM Cortex M33 CPU design)[https://developer.arm.com/Pr
 Let's do a comparison to see how long different types of math take:
 
 ```c
-    float f1, f2;
+    volatile float f1, f2;
     printf("Enter two floats to use:");
     scanf("%f %f", &f1, &f2);
-    float f_add, f_sub, f_mult, f_div;
+    volatile float f_add, f_sub, f_mult, f_div;
     f_add = f1+f2;
     f_sub = f1-f2;
     f_mult = f1*f2;
     f_div = f1/f2;
     printf("\nResults: \n%f+%f=%f \n%f-%f=%f \n%f*%f=%f \n%f/%f=%f\n", f1,f2,f_add, f1,f2,f_sub, f1,f2,f_mult, f1,f2,f_div);
 ```
-
+I'm making the variables volatile here so that the complier's optimization step doesn't try to skip the math (since the variables are never used anywhere else, the compiler might just skip the whole thing!)
 Time can be measured with the function:
 ```c
 absolute_time_t t1 = get_absolute_time();
@@ -39,6 +39,10 @@ The RP2350 on the Pico 2 runs at 150MHz, or 6.667ns per clock cycle, so measurin
 
 ## How to write to external RAM
 
-[23k256 external SRAM](https://ww1.microchip.com/downloads/en/DeviceDoc/22100F.pdf)
+The RP235x series of chips have 520kB of RAM, and either no built in flash memory (x=0) or 2MB (x=4). The Pico 2, with a RP2350, has 4MB of external flash, and you can find other breakout boards with as much as 16MB. 
+
+So we are not in short supply of memory, but that is not always the case. Memory is often the most expensive part of a chip, because it [can take up a lot of space](https://siliconpr0n.org/map/raspberry-pi/rp2-b0/mcmaster_s1-9_vc60x/), and thus fewer chips can be made from a single [wafer of silicon)[https://en.wikipedia.org/wiki/Wafer_(electronics)#/media/File:Wafer_2_Zoll_bis_8_Zoll_2.jpg].  
+
+We will practice using an external memory chip, the [23k256 external SRAM](https://ww1.microchip.com/downloads/en/DeviceDoc/22100F.pdf), with 256kbit of RAM. Remember that 
 
 how long does it take to write to and read from external RAM
