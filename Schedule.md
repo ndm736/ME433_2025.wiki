@@ -28,13 +28,13 @@ _(Subject to change)_
     - **Assignment:**
         * [HW5 - SPI RAM 23K256](https://github.com/ndm736/ME433_2025/wiki/HW5) 
 
-After here is not ready yet - 
-
 5. **Thursday 4/15/2025** 
     - **Due:**
         * [HW5 - SPI RAM 23K256](https://github.com/ndm736/ME433_2025/wiki/HW5) 
     - **Assignment:**
         * [HW6 - I2C IO Expander](https://github.com/ndm736/ME433_2025/wiki/HW6)
+
+After here is not ready yet - 
 
 6. **Tuesday 4/17/2025**
     - **Due:**
