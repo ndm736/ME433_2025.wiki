@@ -4,7 +4,7 @@ Let's play with SPI some more. You may need some of the SPI code from [HW4](http
 
 First, let's investigate the RP2350 a little more. Here is the [datasheet](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf).  
 
-The RP2350 contains the [ARM Cortex M33 CPU design)[https://developer.arm.com/Processors/Cortex-M33], which contains an FPU, or floating point unit, using the [IEEE 754 standard](https://en.wikipedia.org/wiki/IEEE_754). According to Section 3.6.4 of the datasheet, the Pico SDK enables use of the FPU by default, so math with float type variables should be much faster compared to a microcontroller that must use an algorithm to do floating point math.  
+The RP2350 contains the [ARM Cortex M33 CPU design](https://developer.arm.com/Processors/Cortex-M33), which contains an FPU, or floating point unit, using the [IEEE 754 standard](https://en.wikipedia.org/wiki/IEEE_754). According to Section 3.6.4 of the datasheet, the Pico SDK enables use of the FPU by default, so math with float type variables should be much faster compared to a microcontroller that must use an algorithm to do floating point math.  
 
 Let's do a comparison to see how long different types of math take:
 
