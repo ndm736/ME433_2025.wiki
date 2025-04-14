@@ -58,6 +58,5 @@ There are 3 operation modes for accessing data. In byte operation, only one byte
 
 To set the mode, send the instruction 0b00000001, followed by 0b00000000 for byte operation, 0b10000000 for page operation, and 0b01000000 for sequential operation.  
 
+The data you put into RAM doesn't have any structure, just bytes. But you might want to put a float in there, which is a 32bit, or 4byte type. To store a float into RAM, you must identify each byte, send, and reassemble when read back out.  
 
-
-how long does it take to write to and read from external RAM
