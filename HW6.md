@@ -6,7 +6,13 @@ _In 2020 we used the MCP23017, a large chip that adds 16 more general purpose IO
 
 ## I2C
 
+Inter-integrated circuit communication, or I2C, is another common type of digital communication. It uses only two pins, SDA and SCL, and is able to talk to up to 128 chips on the same bus. This reduces the pin count that you would need if you used SPI, but the downside is that the baud is typically 100kHz or 400kHz.  
 
+SCL is the clock pin, controlled by the host, like the SCK pin in SPI. That leaves SDA as the only data pin, so it needs to be capable of switching from input to output depending on the direction of the communication. To prevent shorts from occurring, the pins use an open collector as output, so they require a pull-up resistor, typically 1k to 10k. 
+
+Chips on the bus know which one is being communicated with using an address system. Every device on the bus must have a unique 7bit address. The SCL and SDA pins idle high, due to the pull-up resistors. When the host wants to communicate, it brings SCL low, and transmits an 8bit byte containing the 7bit address of the chip it wants to talk to, and then switches the SDA pin to input. If the chip is present, it switches its SDA pin to output, and pulls the pin low, acknowledging the request. Every 8bit transfer will end in a 9th bit ack. If the ack does not come, the host might get stuck forever, waiting for a response.  
+
+The 8th bit in the first transaction represents whether the host wants to write to or read from the device. The next byte sent is a register, the address that the host wants to write to or read from in the device. If writing, the host continues to send data, writing into the chip. If trying to read from a device, the host first writes the address of the chip with a write bit, then writes the register it wants to read from, then restarts the communication with the address of the chip with a read bit, followed by switching the SDA pin to input and reading bytes in and acking after each byte. 
 
 ## IO Expander
 
