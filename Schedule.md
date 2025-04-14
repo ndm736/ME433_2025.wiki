@@ -62,70 +62,59 @@ After here is not ready yet -
 
 10. **Tuesday 5/6/2025**
     - **Due:**
-        * nothing! 
-    - **Assignment:**
         * [HW10 - KiCad SCH and PCB](https://github.com/ndm736/ME433_2025/wiki/HW10) 
+    - **Assignment:**
+        * [HW11 - Zero Camera](https://github.com/ndm736/ME433_2025/wiki/HW11) 
 
 11. **Thursday 5/8/2025**   
     - **Due:**
-        * nothing! 
-    - **Assignment:**
         * [HW11 - Zero Camera](https://github.com/ndm736/ME433_2025/wiki/HW11) 
+    - **Assignment:**
+        * [HW12 - RC Servo](https://github.com/ndm736/ME433_2025/wiki/HW12)
 
 12. **Tuesday 5/13/2025**
     - **Due:**
-        * [HW11 - Zero Camera](https://github.com/ndm736/ME433_2025/wiki/HW11) 
+        * [HW12 - RC Servo](https://github.com/ndm736/ME433_2025/wiki/HW12)
     - **Assignment:**
-        * [HW12 - RC Servo](https://github.com/ndm736/ME433_2025/wiki/HW12) 
+        * [HW13 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW13)
 
 13. **Thursday 5/15/2025** 
     - **Due:**
-        * [HW12 - RC Servo](https://github.com/ndm736/ME433_2025/wiki/HW12) 
+        * [HW13 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW13)
     - **Assignment:**
-        * [HW13 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW13) 
+        * [HW14 - DSP](https://github.com/ndm736/ME433_2025/wiki/HW14)
 
 14. **Tuesday 5/20/2025** 
     - **Due:**
-        * [HW13 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW13) 
+        * [HW14 - DSP](https://github.com/ndm736/ME433_2025/wiki/HW14)
     - **Assignment:**
-        * [HW14 - DSP](https://github.com/ndm736/ME433_2025/wiki/HW14) 
+        * [HW15 - Robot CAD](https://github.com/ndm736/ME433_2025/wiki/HW15) 
 
 15. **Thursday 5/22/2025** 
     - **Due:**
-        * [HW14 - DSP](https://github.com/ndm736/ME433_2025/wiki/HW14) 
-    - **Assignment:**
         * [HW15 - Robot CAD](https://github.com/ndm736/ME433_2025/wiki/HW15) 
+    - **Assignment:**
+        * [HW16 - Motor Control](https://github.com/ndm736/ME433_2025/wiki/HW16) 
 
 16. **Tuesday 5/27/2025** 
     - **Due:**
-        * [HW15 - Robot CAD](https://github.com/ndm736/ME433_2025/wiki/HW15) 
-    - **Assignment:**
         * [HW16 - Motor Control](https://github.com/ndm736/ME433_2025/wiki/HW16) 
+    - **Assignment:**
+        * [HW17 - Robot](https://github.com/ndm736/ME433_2025/wiki/HW17) 
 
 17. **Thursday 5/29/2025** 
     - **Due:**
-        * [HW16 - Motor Control](https://github.com/ndm736/ME433_2025/wiki/HW16) 
+        * [HW17 - Robot](https://github.com/ndm736/ME433_2025/wiki/HW17) 
     - **Assignment:**
-        * [HW17 - Tech Cup](https://github.com/ndm736/ME433_2025/wiki/HW17) 
+        * [HW18 - Tech Cup](https://github.com/ndm736/ME433_2025/wiki/HW18) 
 
-18. **Tuesday 6/3/2025**
-    - [PCB Base](https://github.com/ndm736/ME433_2025/wiki/PCBBase)  
+18. **Tuesday 6/3/2025** 
     - **Assignment:**
-        * [HW17 - Tech Cup](https://github.com/ndm736/ME433_2025/wiki/HW17) 
+        * [HW18 - Tech Cup](https://github.com/ndm736/ME433_2025/wiki/HW18) 
 
 19. **Thursday 6/5/2025** 
     - **Due:**
-        * [HW17 - Tech Cup](https://github.com/ndm736/ME433_2025/wiki/HW17)
-        * **All assignments due by 5pm**
-
-20. **Tuesday 6/10/2025**
-    - [PCB Base](https://github.com/ndm736/ME433_2025/wiki/PCBBase)  
-    - **Assignment:**
-        * [HW17 - Tech Cup](https://github.com/ndm736/ME433_2025/wiki/HW17) 
-
-21. **Thursday 6/12/2025** 
-    - **Due:**
-        * [HW17 - Tech Cup](https://github.com/ndm736/ME433_2025/wiki/HW17)
+        * [HW18 - Tech Cup](https://github.com/ndm736/ME433_2025/wiki/HW17)
         * **All assignments due by 5pm**
 
 **Git content and Canvas demo videos are due by Thursday, June 5 30, at 5pm.**  
