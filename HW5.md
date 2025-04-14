@@ -68,3 +68,24 @@ In the infinite while loop, read one float from external RAM, write the value to
 
 Take a screenshot of the output, push the code into your repo in a folder called HW5, and submit the link to your repo and the screenshot to Canvas, with the screenshot of the number of cycles it takes to do float math.
 
+## Hints
+
+In C, you cannot use bitshifting on a float, so how do you break it into four chars? One way is to double cast the memory with a Union. This means that for one memory address, the bits that are there can be interpreted two different ways:
+
+```c
+union FloatInt {
+    float f;
+    uint32_t i;
+};
+```
+
+So that now if you:
+```c
+union FloatInt num;
+num.f = 1.23;
+```
+
+You find the leftmost 8bits with:
+```c
+(num.i>>24)&0xFF
+```
