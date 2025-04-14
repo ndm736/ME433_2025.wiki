@@ -34,13 +34,13 @@ _(Subject to change)_
     - **Assignment:**
         * [HW6 - I2C IO Expander](https://github.com/ndm736/ME433_2025/wiki/HW6)
 
-After here is not ready yet - 
-
 6. **Tuesday 4/17/2025**
     - **Due:**
         * [HW6 - I2C IO Expander](https://github.com/ndm736/ME433_2025/wiki/HW6) 
     - **Assignment:**
         * [HW7 - I2C OLED Display](https://github.com/ndm736/ME433_2025/wiki/HW7) 
+
+After here is not ready yet - 
 
 7. **Thursday 4/18/2024** 
     - **Due:**
