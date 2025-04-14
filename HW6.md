@@ -1,8 +1,16 @@
+## Old I2C videos
+
 [Intro to I2C video from 2020](https://youtu.be/t_cRklb0nw4)  
 _In 2020 we used the MCP23017, a large chip that adds 16 more general purpose IO pins to the microcontroller. This year we'll use the MCP23008, which is very similar but adds only 8 pins._  
 [IO expander video from 2020](https://youtu.be/aSqQmRLFnd0)  
 
-The [MCP23008](https://www.microchip.com/en-us/product/MCP23008) is a DIP chip that gives you 8 more general purpose IO pins. It is controlled by I2C, which uses two pins, so the overall circuit will net gain 6 controllable pins. This is useful for a chip like the Pico which doesn't have many pins to begin with.  
+## I2C
+
+
+
+## IO Expander
+
+The [MCP23008](https://www.microchip.com/en-us/product/MCP23008) is a DIP chip that gives you 8 more general purpose IO pins. It is controlled by I2C, which uses two pins, so the overall circuit will net gain 6 controllable pins for your microcontroller. This can be useful for boards that don't have many pins to begin with.  
 
 The MCP23008 has 3 address pins, so you could have 8 of the chips on the same I2C bus. That would provide 64 pins, using only 2 from the Pico! Now if you wanted to control 64 LEDs or read 64 buttons there are lots of other, probably more efficient, circuits, but the MCP23008 is relatively straight forward.   
 
@@ -12,14 +20,14 @@ Connect the MCP23008 Vdd to 3.3V and Vss to GND. Connect the RESET pin to 3.3V. 
 
 To test the chip, add an LED and a 330 ohm resistor to GND from pin GP7, and add a button from pin GP0 to GND with a 10k pull-up resistor.  
 
-The goal is to read from GP0, and if the button is pushed, turn on GP7, else turn off GP7. Blink the builtin green LED that is connected directly to the Pico at some frequency as a heart-beat, so that you know the Pico is running. 
+The goal is to read from GP0, and if the button is pushed, turn on GP7, else turn off GP7. Blink the builtin green LED that is connected directly to the Pico at some frequency as a heart-beat, so that you know the Pico is running, and hasn't crashed due to the I2C getting our of sync. 
 
 I2C is very tricky to debug because it is hard to tell if the chip initialization, the read function, or the write function is the problem. Break the assignment into 2 parts: chip initialization and blink the LED on GP7, then read from GP0 and control GP7.  
 
-The chip must be initialized so that GP7 is an output pin and GP0 is input. You can make all the other pins inputs. Write an unsigned char to IODIR like you would a TRIS register in the PIC.   
+The chip must be initialized so that GP7 is an output pin and GP0 is input. You can make all the other pins inputs. Write an unsigned char to IODIR to set the direction of each pin.   
 
 Set the bits in OLAT to turn the pins on or off, and read from GPIO to know if the button is pushed or not. Note that there are no structures like LATAbits. or PORTBbits. built into the code, so you'll probably need some bitshifting and ANDing and ORing to identify individual bits from the unsigned chars.   
 
 I suggest creating general purpose write and read functions, like 'void setPin(unsigned char address, unsigned char register, unsigned char value)', and 'unsigned char readPin(unsigned char address, unsigned char register)', we'll use them or similar functions in future assignments.  
 
-Make a folder in your repo called HW5 with your code and upload a link to the folder in Canvas. Record a video demonstrating your button push turning on the LED and upload to Canvas. 
+Make a folder in your repo called HW6 with your code and upload a link to the folder in Canvas. Record a video demonstrating your button push turning on the LED and upload to Canvas. 
