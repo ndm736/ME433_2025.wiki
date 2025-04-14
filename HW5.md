@@ -43,6 +43,20 @@ The RP235x series of chips have 520kB of RAM, and either no built in flash memor
 
 So we are not in short supply of memory, but that is not always the case. Memory is often the most expensive part of a chip, because it [can take up a lot of space](https://siliconpr0n.org/map/raspberry-pi/rp2-b0/mcmaster_s1-9_vc60x/), and thus fewer chips can be made from a single [wafer of silicon](https://en.wikipedia.org/wiki/Wafer_(electronics)#/media/File:Wafer_2_Zoll_bis_8_Zoll_2.jpg).  
 
-We will practice using an external memory chip, the [23k256 external SRAM](https://ww1.microchip.com/downloads/en/DeviceDoc/22100F.pdf), with 256kbit of RAM. Remember that RAM is volatile memory, the contents are lost when power is removed. Nonvolatile memory, like Flash, would remember the contents when power is removed.
+We will practice using an external memory chip, the [23k256 external SRAM](https://ww1.microchip.com/downloads/en/DeviceDoc/22100F.pdf), with 256kbit of RAM. Remember that RAM is volatile memory, the contents are lost when power is removed. Nonvolatile memory, like Flash EEPROM, would remember the contents when power is removed.
+
+The "256kbit" is organized as 32768 8bit addresses. It uses all the SPI pins, plus has a HOLD pin to prevent changes. We don't need the HOLD, so you can wire it to 3.3V. 
+
+To write into memory, first lower the CS pin, then send an 8bit instruction, then a 16bit address, then the data you want to write there, and raise the CS pin when you are done with the transaction.   
+
+To read from memory,  lower the CS pin, then send an 8bit instruction, then a 16bit address, then read as many bytes as you want, and raise the CS pin when you are done with the transaction.  
+
+The 8bit instructions are 0b00000010 to write and 0b00000011 to read.  
+
+There are 3 operation modes for accessing data. In byte operation, only one byte can be read or written in one transaction. In page operation, the address wraps around a page of 1024 continuous bytes. In sequential operation, the address wraps around the entire memory space. 
+
+To set the mode, send the instruction 0b00000001, followed by 0b00000000 for byte operation, 0b10000000 for page operation, and 0b01000000 for sequential operation.  
+
+
 
 how long does it take to write to and read from external RAM
