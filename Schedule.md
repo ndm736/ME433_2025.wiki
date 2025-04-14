@@ -22,13 +22,13 @@ _(Subject to change)_
     - **Assignment:**
         * [HW4 - SPI DAC MCP4912](https://github.com/ndm736/ME433_2025/wiki/HW4) 
 
-After here is not ready yet - 
-
 4. **Tuesday 4/9/2024**
     - **Due:**
         * [HW4 - SPI DAC MCP4912](https://github.com/ndm736/ME433_2025/wiki/HW4) 
     - **Assignment:**
         * [HW5 - SPI RAM 23K256](https://github.com/ndm736/ME433_2025/wiki/HW5) 
+
+After here is not ready yet - 
 
 5. **Thursday 4/15/2025** 
     - **Due:**
