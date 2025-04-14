@@ -19,7 +19,8 @@ Let's do a comparison to see how long different types of math take:
     f_div = f1/f2;
     printf("\nResults: \n%f+%f=%f \n%f-%f=%f \n%f*%f=%f \n%f/%f=%f\n", f1,f2,f_add, f1,f2,f_sub, f1,f2,f_mult, f1,f2,f_div);
 ```
-I'm making the variables volatile here so that the complier's optimization step doesn't try to skip the math (since the variables are never used anywhere else, the compiler might just skip the whole thing!)
+I'm making the variables volatile here so that the complier's optimization step doesn't try to skip the math (since the variables are never used anywhere else, the compiler might just skip the whole thing!)  
+
 Time can be measured with the function:
 ```c
 absolute_time_t t1 = get_absolute_time();
