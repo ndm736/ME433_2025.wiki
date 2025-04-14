@@ -66,5 +66,5 @@ During initialization, in a loop, load 1000 floats into external RAM, representi
 
 In the infinite while loop, read one float from external RAM, write the value to the DAC from [HW4](https://github.com/ndm736/ME433_2025/wiki/HW4), and delay one millisecond, to create a 1Hz sine wave output.
 
-Take a screenshot of the output, push the code into your repo in a folder called HW5, and submit the link to your repo and the screenshot to Canvas.
+Take a screenshot of the output, push the code into your repo in a folder called HW5, and submit the link to your repo and the screenshot to Canvas, with the screenshot of the number of cycles it takes to do float math.
 
