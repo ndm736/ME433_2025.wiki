@@ -68,7 +68,7 @@ In the infinite while loop, read one float from external RAM, write the value to
 
 Take a screenshot of the output, push the code into your repo in a folder called HW5, and submit the link to your repo and the screenshot to Canvas, with the screenshot of the number of cycles it takes to do float math.
 
-## Hints
+## Hint 1
 
 In C, you cannot use bitshifting on a float, so how do you break it into four chars? One way is to double cast the memory with a Union. This means that for one memory address, the bits that are there can be interpreted two different ways:
 
@@ -89,3 +89,13 @@ You find the leftmost 8bits with:
 ```c
 (num.i>>24)&0xFF
 ```
+
+## Hint 2
+
+In addition to initializing the SPI peripheral and pins, now you need to initialize the chip. Write a function to do that, like:
+
+```c
+void spi_ram_init();
+```
+
+Then write functions for writing and reading, using sequential mode. The input and output could be a float, or an array containing the bytes that make up the float, or an array of floats. There's lots of ways to break this assignment up, tackle it one byte at a time.
