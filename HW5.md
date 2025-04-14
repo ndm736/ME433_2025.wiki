@@ -41,7 +41,7 @@ The RP2350 on the Pico 2 runs at 150MHz, or 6.667ns per clock cycle, so measurin
 
 The RP235x series of chips have 520kB of RAM, and either no built in flash memory (x=0) or 2MB (x=4). The Pico 2, with a RP2350, has 4MB of external flash, and you can find other breakout boards with as much as 16MB. 
 
-So we are not in short supply of memory, but that is not always the case. Memory is often the most expensive part of a chip, because it [can take up a lot of space](https://siliconpr0n.org/map/raspberry-pi/rp2-b0/mcmaster_s1-9_vc60x/), and thus fewer chips can be made from a single [wafer of silicon)[https://en.wikipedia.org/wiki/Wafer_(electronics)#/media/File:Wafer_2_Zoll_bis_8_Zoll_2.jpg].  
+So we are not in short supply of memory, but that is not always the case. Memory is often the most expensive part of a chip, because it [can take up a lot of space](https://siliconpr0n.org/map/raspberry-pi/rp2-b0/mcmaster_s1-9_vc60x/), and thus fewer chips can be made from a single [wafer of silicon](https://en.wikipedia.org/wiki/Wafer_(electronics)#/media/File:Wafer_2_Zoll_bis_8_Zoll_2.jpg).  
 
 We will practice using an external memory chip, the [23k256 external SRAM](https://ww1.microchip.com/downloads/en/DeviceDoc/22100F.pdf), with 256kbit of RAM. Remember that RAM is volatile memory, the contents are lost when power is removed. Nonvolatile memory, like Flash, would remember the contents when power is removed.
 
