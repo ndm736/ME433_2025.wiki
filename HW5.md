@@ -58,5 +58,13 @@ There are 3 operation modes for accessing data. In byte operation, only one byte
 
 To set the mode, send the instruction 0b00000001, followed by 0b00000000 for byte operation, 0b10000000 for page operation, and 0b01000000 for sequential operation.  
 
-The data you put into RAM doesn't have any structure, just bytes. But you might want to put a float in there, which is a 32bit, or 4byte type. To store a float into RAM, you must identify each byte, send, and reassemble when read back out.  
+The data you put into RAM doesn't have any structure, just bytes. But you might want to put a float in there, which is a 32bit, or 4byte type. To store a float into RAM, you must identify each byte, send, and reassemble when it is read back out.  
+
+## Assignment 
+
+During initialization, in a loop, load 1000 floats into external RAM, representing a single cycle of a sine wave from 0V to 3.3V.
+
+In the infinite while loop, read one float from external RAM, write the value to the DAC from [HW4](https://github.com/ndm736/ME433_2025/wiki/HW4), and delay one millisecond, to create a 1Hz sine wave output.
+
+Take a screenshot of the output, push the code into your repo in a folder called HW5, and submit the link to your repo and the screenshot to Canvas.
 
