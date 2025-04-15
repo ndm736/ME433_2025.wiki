@@ -16,6 +16,20 @@ The 8th bit in the first transaction represents whether the host wants to write 
 
 Use the New C/C++ project wizard with the I2C checkbox checked to generate a project with the I2C pins enabled.  
 
+To send data, use:
+
+```c
+i2c_write_blocking(i2c_default, ADDR, buf, 2, false);
+```
+where ADDR is the 7bit address of the chip, buf is an array of 8bit data you are sending, 2 is the length of the array, and false means you are only writing, not trying to read from the chip. The first byte in buf is the value of the register you are trying to change, the second byte is the value to want to write to that register.
+
+To read data, use:
+
+```c
+i2c_write_blocking(i2c_default, ADDR, &reg, 1, true);  // true to keep master control of bus
+i2c_read_blocking(i2c_default, ADDR, &buf, 1, false);  // false - finished with bus
+```
+where reg is the 8bit register you want to read from, and buf is the 8bit number you are getting from the chip.
 
 
 ## IO Expander
