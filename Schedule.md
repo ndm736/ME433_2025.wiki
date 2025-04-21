@@ -40,8 +40,6 @@ _(Subject to change)_
     - **Assignment:**
         * [HW7 - I2C OLED Display](https://github.com/ndm736/ME433_2025/wiki/HW7) 
 
-After here is not ready yet - 
-
 7. **Thursday 4/24/2024** 
     - **Due:**
         * [HW7 - I2C OLED Display](https://github.com/ndm736/ME433_2025/wiki/HW7) 
@@ -53,6 +51,8 @@ After here is not ready yet -
         * [HW8 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW8) 
     - **Assignment:**
         * [HW9 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW9) 
+
+After here is not ready yet - 
 
 9. **Thursday 5/1/2025** 
     - **Due:**
