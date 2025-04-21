@@ -1,5 +1,5 @@
 
-### Read the MPU6050
+### Read from the MPU6050
 
 [IMU video from 2022, same IMU but different microcontroller](https://youtu.be/b-GtperFmIY)
 
