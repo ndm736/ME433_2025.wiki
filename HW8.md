@@ -11,7 +11,7 @@ We will use the [MPU6050](https://invensense.tdk.com/wp-content/uploads/2015/02/
 
 ![](https://github.com/ndm736/ME433_2025/blob/main/images/mpu-6050m.jpg). 
 
-There's definitely something off here, the MPU-6050M (note the extra M) might be a batch of chips for a specific product and not made generally available but has now found its way onto amazon.  
+There's definitely something off here, the MPU-6050M (note the extra M) might be a batch of chips for a specific product and not made generally available but has now found its way onto amazon. Be on the lookout for a chip that uses a slightly different I2C address.  
 
 This chip measures acceleration (accelerometer) and angular velocity (gyroscopic) data about the X, Y, and Z axes with 16 bit resolution, with a variety of sensitivities. It contains a temperature sensor so that it can self correct for temperature effects, and we can also access the temperature data as a 16 bit number.  
 
@@ -19,7 +19,7 @@ The MPU6050 can communicate over I2C (and a related chip, the MPU6000, over SPI)
 
 Stemedu has made it easy to hook up the chip. Connect 3.3V to VCC, GND to GND, I2C0 SDA to SDA, and I2C0 SCL to SCL. The 10k pull up resistors are built onto the breakout board, so you don't have to add them. The MPU6050 PCB sets the 7 bit address of the chip to 0b1101000 (0x68).  
 
-The IMU has a register called WHO_AM_I, which contains the constant value hex 68. After initializing I2C, read from WHO_AM_I and check that you get the right value back (according to the datasheet it should return 0x68 but seems to return 0x98 instead), this will check that your I2C bus is working and the chip is plugged in and ready to communicate. If you don't get the right value back, go into an infinite loop and turn on your LEDs so that you know you need a power reset.   
+The IMU has a register called WHO_AM_I, which contains the constant value hex 68. After initializing I2C, read from WHO_AM_I and check that you get the right value back (according to the datasheet it should return 0x68 but different part numbers could return 0x98 instead), this will check that your I2C bus is working and the chip is plugged in and ready to communicate. If you don't get the right value back, go into an infinite loop and turn on your LEDs so that you know you need a power reset.   
 
 Write a function to initialize the MPU6050. This chip has many cool features, but we just want the bare bones ability to read the three acceleration, three angular velocity, and temperature data at any time. Out of the dozen registers, only three need to be changed. The registers are listed on a [different datasheet](https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf).    
 
