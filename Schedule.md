@@ -44,43 +44,43 @@ _(Subject to change)_
     - **Due:**
         * [HW7 - I2C OLED Display](https://github.com/ndm736/ME433_2025/wiki/HW7) 
     - **Assignment:**
-        * [HW8 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW8) 
+        * [HW8 - PWM, Servo and Addressable LED](https://github.com/ndm736/ME433_2025/wiki/HW8) 
 
 8. **Tuesday 4/29/2025**
     - **Due:**
-        * [HW8 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW8) 
+        * [HW8 - PWM, Servo and Addressable LED](https://github.com/ndm736/ME433_2025/wiki/HW8) 
     - **Assignment:**
-        * [HW9 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW9) 
+        * [HW9 - Multicore](https://github.com/ndm736/ME433_2025/wiki/HW9) 
 
 After here is not ready yet - 
 
 9. **Thursday 5/1/2025** 
     - **Due:**
-        * [HW9 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW9) 
+        * [HW9 - Multicore](https://github.com/ndm736/ME433_2025/wiki/HW9) 
     - **Assignment:**
-        * [HW10 - KiCad SCH and PCB](https://github.com/ndm736/ME433_2025/wiki/HW10) 
+        * [HW10 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW10) 
 
 10. **Tuesday 5/6/2025**
     - **Due:**
-        * [HW10 - KiCad SCH and PCB](https://github.com/ndm736/ME433_2025/wiki/HW10) 
+        * [HW10 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW10) 
     - **Assignment:**
-        * [HW11 - Zero Camera](https://github.com/ndm736/ME433_2025/wiki/HW11) 
+        * [HW11 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW11) 
 
 11. **Thursday 5/8/2025**   
     - **Due:**
-        * [HW11 - Zero Camera](https://github.com/ndm736/ME433_2025/wiki/HW11) 
+        * [HW11 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW11) 
     - **Assignment:**
-        * [HW12 - RC Servo](https://github.com/ndm736/ME433_2025/wiki/HW12)
+        * [HW12 - Camera](https://github.com/ndm736/ME433_2025/wiki/HW12)
 
 12. **Tuesday 5/13/2025**
     - **Due:**
-        * [HW12 - RC Servo](https://github.com/ndm736/ME433_2025/wiki/HW12)
+        * [HW12 - Camera](https://github.com/ndm736/ME433_2025/wiki/HW12)
     - **Assignment:**
-        * [HW13 - ](https://github.com/ndm736/ME433_2025/wiki/HW13)
+        * [HW13 - KiCad SCH and PCB](https://github.com/ndm736/ME433_2025/wiki/HW13)
 
 13. **Thursday 5/15/2025** 
     - **Due:**
-        * [HW13 - ](https://github.com/ndm736/ME433_2025/wiki/HW13)
+        * [HW13 - KiCad SCH and PCB](https://github.com/ndm736/ME433_2025/wiki/HW13)
     - **Assignment:**
         * [HW14 - DSP](https://github.com/ndm736/ME433_2025/wiki/HW14)
 
