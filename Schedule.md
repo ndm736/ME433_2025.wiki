@@ -114,7 +114,7 @@ After here is not ready yet -
 
 19. **Thursday 6/5/2025** 
     - **Due:**
-        * [HW18 - Tech Cup](https://github.com/ndm736/ME433_2025/wiki/HW17)
+        * [HW18 - Tech Cup](https://github.com/ndm736/ME433_2025/wiki/HW18)
         * **All assignments due by 5pm**
 
 **Git content and Canvas demo videos are due by Thursday, June 5 30, at 5pm.**  
