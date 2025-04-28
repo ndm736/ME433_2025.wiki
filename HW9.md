@@ -7,9 +7,22 @@ The ARM CPUs are named Core 0 and Core 1. So far we have only used Core 0, and C
 
 The complication that arises with using multiple cores is sharing memory. How does one core safely change memory that the other core may access? For instance, writing the value of a long or double takes 2 clock cycles, so what if Core 0 writes half a variable to RAM when Core 1 starts to read it? These types of problems are called [race conditions](https://en.wikipedia.org/wiki/Race_condition), and are just one of the many headaches you can run into while implementing code across several cores.  
 
-The RP2350 simplifies the process by placing shared memory into two RAM FIFO buffers, one from Core 0 to Core 1, and one from Core 1 to Core 0. Data is "pushed", or written, into the FIFO by a core, generating an interrupt in the other core, so that it can be "popped", or read, out.  
+The RP2350 simplifies the process by placing shared memory in two RAM FIFO buffers between the cores, one from Core 0 to Core 1, and one from Core 1 to Core 0. Data is "pushed", or written, into one FIFO by a core, and then can be "popped", or read, out in the other core.  
 
-So the code is going to have a mess of functions for IRQs. Build the example multicore_fifo_irqs from the VSCode Pico extension to follow along:  
+Build the example hello_multicore from the VSCode Pico extension to follow along:  
+
+You'll need to add the USB printf() functionality, with the pause to wait for the port to open
+In CMakeLists.txt:
+```c
+pico_enable_stdio_uart(hello_multicore 0)
+pico_enable_stdio_usb(hello_multicore 1)
+```
+And in main():
+```c
+    while (!stdio_usb_connected()) {
+        sleep_ms(100);
+    }
+```
 
 In main(), the function
 ```c
@@ -20,59 +33,36 @@ enables Core 1, using the function core1_entry() as the main() function for Core
 The core1_entry() function:
 ```c
 void core1_entry() {
-    multicore_fifo_clear_irq(); // get rid of anything that may have tried to interrupt already
-    irq_set_exclusive_handler(SIO_FIFO_IRQ_NUM(1), core1_sio_irq); // go to core1_sio_irq() when core0 sends data
-    irq_set_enabled(SIO_FIFO_IRQ_NUM(1), true);
 
-    // Send something to Core0, this should fire the interrupt.
-    multicore_fifo_push_blocking(FLAG_VALUE1); // send some data to core0
+    multicore_fifo_push_blocking(FLAG_VALUE); // write back to core0
+
+    uint32_t g = multicore_fifo_pop_blocking(); // read from core0
+
+    if (g != FLAG_VALUE)
+        printf("Hmm, that's not right on core 1!\n");
+    else
+        printf("Its all gone well on core 1!");
 
     while (1)
-        tight_loop_contents();
+        tight_loop_contents(); // do nothing forever
 }
 ```
-turns on an interrupt, core1_sio_irq(), to fire when Core 0 pushes data. It also shows how to send data to Core 0, using multicore_fifo_push_blocking(). Note that the infinite while(1) loop uses the function tight_loop_contents(), which is a bunch of nops() to prevent the loop from being optimized away by the compiler.  
+Core 1 wakes up and waits for a message from Core 0, then sends a message to Core 0.
+Note that the infinite while(1) loop uses the function tight_loop_contents(), which is a bunch of nops() to prevent the loop from being optimized away by the compiler.  
 
-So now Core 1 sits there, waiting to get an interrupt when Core 0 pushes data. In this example, 
+So now Core 0 sits there, waiting for a message from Core 1 
 ```c
-void core1_sio_irq() {
-    // Just record the latest entry
-    while (multicore_fifo_rvalid())
-        core1_rx_val = multicore_fifo_pop_blocking();
+    uint32_t g = multicore_fifo_pop_blocking();
 
-    multicore_fifo_clear_irq();
-}
+    if (g != FLAG_VALUE)
+        printf("Hmm, that's not right on core 0!\n");
+    else {
+        multicore_fifo_push_blocking(FLAG_VALUE);
+        printf("It's all gone well on core 0!");
+    }
 ```
-the interrupt gets the data and clears the interrupt, but doesn't do anything with the data.
 
-Back in Core 0, 
-```c
-    irq_set_exclusive_handler(SIO_FIFO_IRQ_NUM(0), core0_sio_irq);
-    irq_set_enabled(SIO_FIFO_IRQ_NUM(0), true);
-
-    // Wait for a bit for things to happen
-    sleep_ms(10);
-
-    // Send something back to the other core
-    multicore_fifo_push_blocking(FLAG_VALUE2);
-```
-an interrupt is created to pop data from Core 1,
-```c
-void core0_sio_irq() {
-    // Just record the latest entry
-    while (multicore_fifo_rvalid())
-        core0_rx_val = multicore_fifo_pop_blocking();
-
-    multicore_fifo_clear_irq();
-}
-```
-The data from the popping is saved into global variables
-```c
-static int core0_rx_val = 0, core1_rx_val = 0;
-```
-curiously not defined as volatile (they should probably be volatile).  
-
-The FIFO interrupts allow the cores to talk to each other, essentially with flags. In this way, Core 0 can load up data from sensors into RAM, and then flag Core 1 to do a bunch of math on the data, leaving Core 0 to do other tasks, and then Core 1 can flag Core 0 when the data has been crunched. If Core 1 grabs the data before being flagged, or Core 0 uses the result from Core 1 before being flagged, possible race conditions. 
+There is an interrupt system that would allow you to skip the blocking() functions, but the example, multicore_fifo_irqs, doesn't work! It appears to be a bug with the interrupt system, so we'll skip it for now. That means your code will have to use a polling system to know if the cores are ready to share data with each other.   
 
 ### Unknowns
 
@@ -84,12 +74,14 @@ The answer is probably just don't do those things. Don't share pins across the c
 
 ### Assignment
 
-Work from the multicore_fifo_irqs example. 
+Work from the hello_multicore example. 
 
 On Core 0, do all of the communication. One Core 1, do all the pin stuff. Send flags between the cores to indicate when data in RAM is ready to be accessed without possible race conditions.   
 
 * When the user sends the letter 0, return the voltage on pin 0.
 * When the user sends the letter 1, turn on an LED on GP15.
 * When the user sends the letter 2, turn off the LED on GP15.
+
+Core 0 should do the scanf() and printf() stuff. Core 1 should initialize the pins, and when prompted by Core 0, do something to them and store a value in a global variable. The flags sent back and forth with push() and pop() should tell each core what to do.  
 
 Place the code in your repo in a folder called HW9, record a short demo video and submit to Canvas.
