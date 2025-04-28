@@ -58,35 +58,35 @@ After here is not ready yet -
     - **Due:**
         * [HW9 - Multicore](https://github.com/ndm736/ME433_2025/wiki/HW9) 
     - **Assignment:**
-        * [HW10 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW10) 
+        * [HW10 - DSP ](https://github.com/ndm736/ME433_2025/wiki/HW10) 
 
 10. **Tuesday 5/6/2025**
     - **Due:**
-        * [HW10 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW10) 
+        * [HW10 - DSP](https://github.com/ndm736/ME433_2025/wiki/HW10) 
     - **Assignment:**
-        * [HW11 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW11) 
+        * [HW11 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW11) 
 
 11. **Thursday 5/8/2025**   
     - **Due:**
-        * [HW11 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW11) 
+        * [HW11 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW11) 
     - **Assignment:**
-        * [HW12 - Camera](https://github.com/ndm736/ME433_2025/wiki/HW12)
+        * [HW12 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW12)
 
 12. **Tuesday 5/13/2025**
     - **Due:**
-        * [HW12 - Camera](https://github.com/ndm736/ME433_2025/wiki/HW12)
+        * [HW12 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW12)
     - **Assignment:**
-        * [HW13 - KiCad SCH and PCB](https://github.com/ndm736/ME433_2025/wiki/HW13)
+        * [HW13 - Camera](https://github.com/ndm736/ME433_2025/wiki/HW13)
 
 13. **Thursday 5/15/2025** 
     - **Due:**
-        * [HW13 - KiCad SCH and PCB](https://github.com/ndm736/ME433_2025/wiki/HW13)
+        * [HW13 - Camera](https://github.com/ndm736/ME433_2025/wiki/HW13)
     - **Assignment:**
-        * [HW14 - DSP](https://github.com/ndm736/ME433_2025/wiki/HW14)
+        * [HW14 - KiCad SCH and PCB](https://github.com/ndm736/ME433_2025/wiki/HW14)
 
 14. **Tuesday 5/20/2025** 
     - **Due:**
-        * [HW14 - DSP](https://github.com/ndm736/ME433_2025/wiki/HW14)
+        * [HW14 - KiCad SCH and PCB](https://github.com/ndm736/ME433_2025/wiki/HW14)
     - **Assignment:**
         * [HW15 - Robot CAD](https://github.com/ndm736/ME433_2025/wiki/HW15) 
 
