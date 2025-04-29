@@ -78,7 +78,7 @@ Work from the hello_multicore example.
 
 On Core 0, do all of the communication. One Core 1, do all the pin stuff. Send flags between the cores to indicate when data in RAM is ready to be accessed without possible race conditions.   
 
-* When the user sends the letter 0, return the voltage on pin 0.
+* When the user sends the letter 0, return the voltage on pin A0.
 * When the user sends the letter 1, turn on an LED on GP15.
 * When the user sends the letter 2, turn off the LED on GP15.
 
