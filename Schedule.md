@@ -52,8 +52,6 @@ _(Subject to change)_
     - **Assignment:**
         * [HW9 - Multicore](https://github.com/ndm736/ME433_2025/wiki/HW9) 
 
-After here is not ready yet - 
-
 9. **Thursday 5/1/2025** 
     - **Due:**
         * [HW9 - Multicore](https://github.com/ndm736/ME433_2025/wiki/HW9) 
@@ -65,6 +63,8 @@ After here is not ready yet -
         * [HW10 - DSP](https://github.com/ndm736/ME433_2025/wiki/HW10) 
     - **Assignment:**
         * [HW11 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW11) 
+
+After here is not ready yet - 
 
 11. **Thursday 5/8/2025**   
     - **Due:**
