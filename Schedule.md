@@ -62,19 +62,19 @@ _(Subject to change)_
     - **Due:**
         * [HW10 - DSP](https://github.com/ndm736/ME433_2025/wiki/HW10) 
     - **Assignment:**
-        * [HW11 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW11) 
-
-After here is not ready yet - 
+        * [HW11 - USB](https://github.com/ndm736/ME433_2025/wiki/HW11) 
 
 11. **Thursday 5/8/2025**   
     - **Due:**
-        * [HW11 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW11) 
+        * [HW11 - USB](https://github.com/ndm736/ME433_2025/wiki/HW11) 
     - **Assignment:**
-        * [HW12 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW12)
+        * [HW12 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW12)
+
+After here is not ready yet - 
 
 12. **Tuesday 5/13/2025**
     - **Due:**
-        * [HW12 - IMU Mouse](https://github.com/ndm736/ME433_2025/wiki/HW12)
+        * [HW12 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW12)
     - **Assignment:**
         * [HW13 - Camera](https://github.com/ndm736/ME433_2025/wiki/HW13)
 
