@@ -68,19 +68,19 @@ _(Subject to change)_
     - **Due:**
         * [HW11 - USB](https://github.com/ndm736/ME433_2025/wiki/HW11) 
     - **Assignment:**
-        * [HW12 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW12)
+        * [HW12 - Camera](https://github.com/ndm736/ME433_2025/wiki/HW12)
 
 After here is not ready yet - 
 
 12. **Tuesday 5/13/2025**
     - **Due:**
-        * [HW12 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW12)
+        * [HW12 - Camera](https://github.com/ndm736/ME433_2025/wiki/HW12)
     - **Assignment:**
-        * [HW13 - Camera](https://github.com/ndm736/ME433_2025/wiki/HW13)
+        * [HW13 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW13)
 
 13. **Thursday 5/15/2025** 
     - **Due:**
-        * [HW13 - Camera](https://github.com/ndm736/ME433_2025/wiki/HW13)
+        * [HW13 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW13)
     - **Assignment:**
         * [HW14 - KiCad SCH and PCB](https://github.com/ndm736/ME433_2025/wiki/HW14)
 
