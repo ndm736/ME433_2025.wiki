@@ -70,13 +70,13 @@ _(Subject to change)_
     - **Assignment:**
         * [HW12 - Camera](https://github.com/ndm736/ME433_2025/wiki/HW12)
 
-After here is not ready yet - 
-
 12. **Tuesday 5/13/2025**
     - **Due:**
         * [HW12 - Camera](https://github.com/ndm736/ME433_2025/wiki/HW12)
     - **Assignment:**
         * [HW13 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW13)
+
+After here is not ready yet - 
 
 13. **Thursday 5/15/2025** 
     - **Due:**
