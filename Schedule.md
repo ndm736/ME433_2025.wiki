@@ -76,23 +76,23 @@ _(Subject to change)_
     - **Assignment:**
         * [HW13 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW13)
 
-After here is not ready yet - 
-
 13. **Thursday 5/15/2025** 
     - **Due:**
         * [HW13 - I2C IMU](https://github.com/ndm736/ME433_2025/wiki/HW13)
     - **Assignment:**
-        * [HW14 - KiCad SCH and PCB](https://github.com/ndm736/ME433_2025/wiki/HW14)
+        * [HW14 - Robot CAD](https://github.com/ndm736/ME433_2025/wiki/HW14)
+
+After here is not ready yet - 
 
 14. **Tuesday 5/20/2025** 
     - **Due:**
-        * [HW14 - KiCad SCH and PCB](https://github.com/ndm736/ME433_2025/wiki/HW14)
+        * [HW14 - Robot CAD](https://github.com/ndm736/ME433_2025/wiki/HW14)
     - **Assignment:**
-        * [HW15 - Robot CAD](https://github.com/ndm736/ME433_2025/wiki/HW15) 
+        * [HW15 - PCB Design](https://github.com/ndm736/ME433_2025/wiki/HW15) 
 
 15. **Thursday 5/22/2025** 
     - **Due:**
-        * [HW15 - Robot CAD](https://github.com/ndm736/ME433_2025/wiki/HW15) 
+        * [HW15 - PCB Design](https://github.com/ndm736/ME433_2025/wiki/HW15) 
     - **Assignment:**
         * [HW16 - Motor Control](https://github.com/ndm736/ME433_2025/wiki/HW16) 
 
@@ -100,11 +100,11 @@ After here is not ready yet -
     - **Due:**
         * [HW16 - Motor Control](https://github.com/ndm736/ME433_2025/wiki/HW16) 
     - **Assignment:**
-        * [HW17 - Robot](https://github.com/ndm736/ME433_2025/wiki/HW17) 
+        * [HW17 - Line Following](https://github.com/ndm736/ME433_2025/wiki/HW17) 
 
 17. **Thursday 5/29/2025** 
     - **Due:**
-        * [HW17 - Robot](https://github.com/ndm736/ME433_2025/wiki/HW17) 
+        * [HW17 - Line Following](https://github.com/ndm736/ME433_2025/wiki/HW17) 
     - **Assignment:**
         * [HW18 - Tech Cup](https://github.com/ndm736/ME433_2025/wiki/HW18) 
 
