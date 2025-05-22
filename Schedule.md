@@ -82,8 +82,6 @@ _(Subject to change)_
     - **Assignment:**
         * [HW14 - Robot CAD](https://github.com/ndm736/ME433_2025/wiki/HW14)
 
-After here is not ready yet - 
-
 14. **Tuesday 5/20/2025** 
     - **Due:**
         * [HW14 - Robot CAD](https://github.com/ndm736/ME433_2025/wiki/HW14)
@@ -95,6 +93,8 @@ After here is not ready yet -
         * [HW15 - PCB Design](https://github.com/ndm736/ME433_2025/wiki/HW15) 
     - **Assignment:**
         * [HW16 - Motor Control](https://github.com/ndm736/ME433_2025/wiki/HW16) 
+
+After here is not ready yet - 
 
 16. **Tuesday 5/27/2025** 
     - **Due:**
