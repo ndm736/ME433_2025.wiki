@@ -40,6 +40,8 @@ The 0.5mS to 2.5mS pulse sizes are estimates - some brands of servos use 1mS to 
 
 To add a little color to our circuits we'll use some WS2812B addressable color LEDs in [an 8mm package from Sparkfun](https://www.sparkfun.com/led-rgb-addressable-pth-8mm-diffused-5-pack.html). The WS2812B is also called a [Neopixel](https://www.adafruit.com/category/168) and comes on sticks, rings, matrices, and infinitely long lengths of flexible tape.  
 
+Here is a [cool video tour](https://www.youtube.com/watch?v=pMjhJ9kcaU4) of a factory that makes these LEDs!  
+
 [Traditional color LEDs](https://www.sparkfun.com/products/105) are very pin intensive. Each LED is really a red, green, and blue LED cast inside the same plastic lens. The intensity of each can be set using a unique PWM pin, but a microcontroller has a limited number PWM pins, so it can't drive many full color LEDs! It would take a lot of multiplexing to drive a lot of color LEDs.  
 
 WS2812B are a nice solution. They have a built-in controller that takes a single digital signal to set the brightness of the red, green, and blue LEDs, and if you immediately send another color, the data is passed-through to the next WS2812B. That means you can chain WS2812Bs in series and control each color and brightness uniquely with only one pin from the microcontroller!  
